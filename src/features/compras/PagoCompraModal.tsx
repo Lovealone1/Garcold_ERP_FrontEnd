@@ -1,4 +1,5 @@
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import Dropdown, { DropdownOption } from "@/components/ui/Dropdown";
 
 
@@ -85,7 +86,7 @@ export default function PagoCompraModal({ open, onClose, compra, onPaid }: Props
             setMonto("");
             setBancoId("");
         } catch (e: any) {
-            error(e?.response?.data?.detail ?? "No fue posible registrar el pago");
+            error(apiErrorMessage(e) ?? "No fue posible registrar el pago");
         }
     }
 
@@ -102,7 +103,7 @@ export default function PagoCompraModal({ open, onClose, compra, onPaid }: Props
             await refreshCompra();
             if (compraId) onPaid?.(compraId);
         } catch (e: any) {
-            error(e?.response?.data?.detail ?? "No fue posible eliminar el pago");
+            error(apiErrorMessage(e) ?? "No fue posible eliminar el pago");
         }
     }
 

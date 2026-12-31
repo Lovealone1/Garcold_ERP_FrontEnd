@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useCallback, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { createSupplier } from "@/services/sales/supplier.api";
@@ -33,7 +34,7 @@ export function useCreateSupplier() {
                 return s;
             } catch (e: any) {
                 const msg =
-                    e?.response?.data?.detail ??
+                    apiErrorMessage(e) ??
                     "No fue posible crear el proveedor";
 
                 setError(e);

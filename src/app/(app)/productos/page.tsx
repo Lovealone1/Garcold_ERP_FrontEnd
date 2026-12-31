@@ -1,6 +1,7 @@
 
 
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import MobilePagination from "@/components/ui/MobilePagination";
 import Dropdown, { DropdownOption } from "@/components/ui/Dropdown";
 
@@ -228,7 +229,7 @@ export default function ProductosPage() {
       setPage(1);
       void invalidateAll();
     } catch (e: any) {
-      err(e?.response?.data?.detail ?? "Error creando producto");
+      err(apiErrorMessage(e) ?? "Error creando producto");
     } finally {
       setCreating(false);
     }
@@ -244,7 +245,7 @@ export default function ProductosPage() {
       setOpenEdit(false);
       void invalidateAll();
     } catch (e: any) {
-      err(e?.response?.data?.detail ?? "Error actualizando producto");
+      err(apiErrorMessage(e) ?? "Error actualizando producto");
     }
   }
 
@@ -261,7 +262,7 @@ export default function ProductosPage() {
       setDeleteId(null);
       setPage(1);
     } catch (e: any) {
-      err(e?.response?.data?.detail ?? "Error eliminando producto");
+      err(apiErrorMessage(e) ?? "Error eliminando producto");
     } finally {
       setDeleting(false);
     }
@@ -275,7 +276,7 @@ export default function ProductosPage() {
       if (viewId === id) refetchView();
       success(isActive ? "Producto activado" : "Producto desactivado");
     } catch (e: any) {
-      err(e?.response?.data?.detail ?? "No se pudo cambiar el estado");
+      err(apiErrorMessage(e) ?? "No se pudo cambiar el estado");
     }
   }
 

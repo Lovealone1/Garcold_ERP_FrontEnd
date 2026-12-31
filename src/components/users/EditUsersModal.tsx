@@ -1,4 +1,5 @@
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import Dropdown, { DropdownOption } from "@/components/ui/Dropdown";
 
 import { useEffect, useState } from "react";
@@ -65,7 +66,7 @@ export default function EditUserModal({
             onSaved?.();
             onClose();
         } catch (e: any) {
-            setErr(e?.response?.data?.detail ?? "No fue posible guardar");
+            setErr(apiErrorMessage(e) ?? "No fue posible guardar");
             error(e);
         } finally {
             setSaving(false);

@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { updateSupplier } from "@/services/sales/supplier.api";
@@ -35,7 +36,7 @@ export function useUpdateSupplier() {
                 return s;
             } catch (e: any) {
                 const msg =
-                    e?.response?.data?.detail ??
+                    apiErrorMessage(e) ??
                     e?.message ??
                     "No fue posible actualizar el proveedor";
 

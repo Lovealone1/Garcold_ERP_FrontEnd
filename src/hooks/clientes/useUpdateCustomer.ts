@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { updateCustomer } from "@/services/sales/customer.api";
@@ -48,7 +49,7 @@ export function useUpdateCustomer(customerId: number | null) {
                 return updated;
             } catch (e: any) {
                 const msg =
-                    e?.response?.data?.detail ?? "Unable to update customer";
+                    apiErrorMessage(e) ?? "Unable to update customer";
                 setError(e);
                 notifyError(msg);
                 throw e;

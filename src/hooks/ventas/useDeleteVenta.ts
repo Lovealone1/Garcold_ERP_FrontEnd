@@ -1,5 +1,6 @@
 // hooks/ventas/useDeleteVenta.ts
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState } from "react";
 import { useQueryClient, type InfiniteData } from "@tanstack/react-query";
 import { deleteSale } from "@/services/sales/sale.api";
@@ -72,7 +73,7 @@ export function useDeleteVenta() {
       await invalidateMovement(qc, { kind: "sale" });
 
     } catch (e: any) {
-      const msg = e?.response?.data?.detail ?? e?.message ?? "Error eliminando venta";
+      const msg = apiErrorMessage(e) ?? e?.message ?? "Error eliminando venta";
       setError(msg);
       throw e;
     } finally {

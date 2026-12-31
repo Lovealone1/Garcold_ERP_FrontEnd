@@ -1,5 +1,6 @@
 // hooks/transactions/TransactionsPage.tsx (o tu ruta actual)
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import MobilePagination from "@/components/ui/MobilePagination";
 import Dropdown, { DropdownOption } from "@/components/ui/Dropdown";
 
@@ -263,7 +264,7 @@ export default function TransactionsPage() {
             setPage(1);
             refresh();
         } catch (e: any) {
-            error(e?.response?.data?.detail ?? "Error eliminando transacción");
+            error(apiErrorMessage(e) ?? "Error eliminando transacción");
         }
     }
 
@@ -531,7 +532,7 @@ export default function TransactionsPage() {
                         setPage(1);
                         refresh();
                     } catch (e: any) {
-                        error(e?.response?.data?.detail ?? "Error al crear transacción");
+                        error(apiErrorMessage(e) ?? "Error al crear transacción");
                     }
                 }}
             />

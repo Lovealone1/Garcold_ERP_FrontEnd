@@ -1,4 +1,5 @@
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import Dropdown, { DropdownOption } from "@/components/ui/Dropdown";
 
 
@@ -54,7 +55,7 @@ export default function InvestmentAddBalanceModal({ open, investment, onClose, o
             onDone();
             onClose();
         } catch (err: any) {
-            const msg = err?.response?.data?.detail ?? err?.message ?? "Error al agregar saldo";
+            const msg = apiErrorMessage(err) ?? err?.message ?? "Error al agregar saldo";
             error(msg);
         }
     }

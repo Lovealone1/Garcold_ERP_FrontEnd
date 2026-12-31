@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState } from "react";
 import { useQueryClient, type InfiniteData } from "@tanstack/react-query";
 import { deletePurchase } from "@/services/sales/purchase.api";
@@ -110,7 +111,7 @@ export function useDeletePurchase() {
             await invalidateMovement(qc, { kind: "purchase" });
         } catch (e: any) {
             const msg =
-                e?.response?.data?.detail ?? e?.message ?? "Error eliminando compra";
+                apiErrorMessage(e) ?? e?.message ?? "Error eliminando compra";
             setError(msg);
             throw e;
         } finally {

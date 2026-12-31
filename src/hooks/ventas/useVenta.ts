@@ -1,4 +1,5 @@
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import { useCallback, useEffect, useState } from "react";
 import { getSaleById } from "@/services/sales/sale.api";
 import type { Sale } from "@/types/sale";
@@ -16,7 +17,7 @@ export function useVenta(ventaId: number | null) {
       const data = await getSaleById(ventaId);
       setVenta(data);
     } catch (e: any) {
-      setError(e?.response?.data?.detail ?? e?.message ?? "Error al cargar venta");
+      setError(apiErrorMessage(e) ?? e?.message ?? "Error al cargar venta");
     } finally {
       setLoading(false);
     }

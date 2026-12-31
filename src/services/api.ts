@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import axios from "axios";
 import { supabase } from "@/lib/supabase/client"; // factory: supabase()
 
@@ -77,5 +78,13 @@ api.interceptors.response.use(
     return api(config);
   }
 );
+
+// Run after authentication so a recovered 401 never reaches the UI.
+api.interceptors.response.use(undefined, (error) => {
+  if (axios.isAxiosError(error)) {
+    error.message = apiErrorMessage(error) ?? error.message;
+  }
+  throw error;
+});
 
 export default api;

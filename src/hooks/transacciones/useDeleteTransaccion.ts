@@ -1,4 +1,5 @@
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState } from "react";
 import { useQueryClient, type InfiniteData } from "@tanstack/react-query";
 import { deleteTransaction } from "@/services/sales/transaction.api";
@@ -75,7 +76,7 @@ export function useDeleteTransaction() {
       return res.message ?? "Transacción eliminada";
     } catch (e: any) {
       const msg =
-        e?.response?.data?.detail ??
+        apiErrorMessage(e) ??
         e?.message ??
         "Error al eliminar la transacción";
       setError(msg);

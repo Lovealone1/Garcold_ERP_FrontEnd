@@ -1,4 +1,5 @@
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState } from "react";
 import type { Bank } from "@/types/bank";
 import { useUpdateSaldoBanco } from "@/hooks/bancos/useUpdateSaldoBanco";
@@ -18,7 +19,7 @@ export default function SaldoForm({ banco, onClose }: Props) {
             success("Saldo actualizado");
             onClose();
         } catch (e: any) {
-            error(e?.response?.data?.detail ?? err ?? "No se pudo actualizar el saldo");
+            error(apiErrorMessage(e) ?? err ?? "No se pudo actualizar el saldo");
         }
     }
 

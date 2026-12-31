@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { createPurchasePayment } from "@/services/sales/purchase.api";
@@ -59,7 +60,7 @@ export function useCreatePurchasePayment() {
       return res;
     } catch (e: any) {
       setError(
-        e?.response?.data?.detail ??
+        apiErrorMessage(e) ??
         e?.message ??
         "Error creando pago de compra"
       );

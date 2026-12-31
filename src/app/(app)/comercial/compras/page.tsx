@@ -1,5 +1,6 @@
 // app/(compras)/compras/page.tsx
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import MobilePagination from "@/components/ui/MobilePagination";
 import Dropdown, { DropdownOption } from "@/components/ui/Dropdown";
 
@@ -765,7 +766,7 @@ export default function ComprasPage() {
                                         await reload();
                                     } catch (e: any) {
                                         error(
-                                            e?.response?.data?.detail ??
+                                            apiErrorMessage(e) ??
                                             "Error eliminando compra"
                                         );
                                     }

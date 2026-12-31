@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { deletePurchasePayment } from "@/services/sales/purchase.api";
@@ -58,7 +59,7 @@ export function useDeletePurchasePayment() {
             return !!ok;
         } catch (e: any) {
             setError(
-                e?.response?.data?.detail ??
+                apiErrorMessage(e) ??
                 e?.message ??
                 "Error eliminando pago de compra"
             );

@@ -1,4 +1,5 @@
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import Dropdown, { DropdownOption } from "@/components/ui/Dropdown";
 
 
@@ -81,7 +82,7 @@ export default function PagoVentaModal({ open, onClose, venta, onPaid }: Props) 
             setMonto("");
             setBancoId("");
         } catch (e: any) {
-            error(e?.response?.data?.detail ?? "No fue posible registrar el pago");
+            error(apiErrorMessage(e) ?? "No fue posible registrar el pago");
         }
     }
 
@@ -95,7 +96,7 @@ export default function PagoVentaModal({ open, onClose, venta, onPaid }: Props) 
             await refreshVenta();
             onPaid?.(ventaId);
         } catch (e: any) {
-            error(e?.response?.data?.detail ?? "No fue posible eliminar el pago");
+            error(apiErrorMessage(e) ?? "No fue posible eliminar el pago");
         }
     }
 

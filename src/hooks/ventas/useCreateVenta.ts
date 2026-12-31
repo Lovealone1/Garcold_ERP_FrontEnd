@@ -1,5 +1,6 @@
 // useCreateVenta.ts
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import { useCallback, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { createSale } from "@/services/sales/sale.api";
@@ -44,7 +45,7 @@ export function useCreateVenta(opts: Options = {}) {
                 return v;
             } catch (e: any) {
                 const msg =
-                    e?.response?.data?.detail ?? "No fue posible crear la venta";
+                    apiErrorMessage(e) ?? "No fue posible crear la venta";
                 setError(e);
                 notifyError(msg);
                 opts.onError?.(e);

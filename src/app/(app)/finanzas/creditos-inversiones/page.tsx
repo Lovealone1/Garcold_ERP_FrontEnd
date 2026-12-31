@@ -1,5 +1,6 @@
 // pages/finanzas/LoansInvestmentsPage.tsx
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import { useMemo, useState, useCallback } from "react";
 import type { DateRange } from "react-day-picker";
 import DateRangeInput from "@/components/ui/DateRangePicker/DateRangePicker";
@@ -102,7 +103,7 @@ export default function LoansInvestmentsPage() {
                 if (fail) error(`No se pudieron eliminar ${fail} inversión(es)`);
             }
         } catch (e: any) {
-            const msg = e?.response?.data?.detail || e?.message || "Error al eliminar";
+            const msg = apiErrorMessage(e) || e?.message || "Error al eliminar";
             error(msg);
         }
     }

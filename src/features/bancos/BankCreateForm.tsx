@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState } from "react";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
@@ -19,7 +20,7 @@ export default function BankCreateForm({ onCreated, onCancel }: Props) {
             onCreated?.(b);
             setName(""); setBalance("0"); setAccount("");
         },
-        onError: (e) => error((e as any)?.response?.data?.detail ?? "No se pudo crear el banco"),
+        onError: (e) => error(apiErrorMessage(e) ?? "No se pudo crear el banco"),
     });
 
     const [name, setName] = useState("");

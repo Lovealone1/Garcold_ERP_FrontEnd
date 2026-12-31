@@ -1,5 +1,6 @@
 // app/(ventas)/clientes/page.tsx
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import MobilePagination from "@/components/ui/MobilePagination";
 import Dropdown, { DropdownOption } from "@/components/ui/Dropdown";
 
@@ -337,7 +338,7 @@ export default function ClientesPage() {
       reload?.();
       success("Cliente creado");
     } catch (e: any) {
-      err(e?.response?.data?.detail ?? e?.message ?? "Error creando cliente");
+      err(apiErrorMessage(e) ?? e?.message ?? "Error creando cliente");
     }
   }
 
@@ -350,7 +351,7 @@ export default function ClientesPage() {
       reload?.();
       success("Cliente actualizado");
     } catch (e: any) {
-      err(e?.response?.data?.detail ?? e?.message ?? "Error actualizando cliente");
+      err(apiErrorMessage(e) ?? e?.message ?? "Error actualizando cliente");
     }
   }
 
@@ -363,7 +364,7 @@ export default function ClientesPage() {
       reload?.();
       success("Cliente eliminado");
     } catch (e: any) {
-      err(e?.response?.data?.detail ?? e?.message ?? "Error eliminando cliente");
+      err(apiErrorMessage(e) ?? e?.message ?? "Error eliminando cliente");
     }
   }
 

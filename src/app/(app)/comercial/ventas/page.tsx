@@ -1,4 +1,5 @@
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import MobilePagination from "@/components/ui/MobilePagination";
 import Dropdown, { DropdownOption } from "@/components/ui/Dropdown";
 
@@ -661,7 +662,7 @@ export default function VentasPage() {
                                         setOpenDelete(false);
                                         success("Venta eliminada");
                                     } catch (e: any) {
-                                        error(e?.response?.data?.detail ?? "Error eliminando venta");
+                                        error(apiErrorMessage(e) ?? "Error eliminando venta");
                                     }
                                 }}
                                 className="h-9 rounded-md px-3 text-sm font-medium text-white disabled:opacity-60"

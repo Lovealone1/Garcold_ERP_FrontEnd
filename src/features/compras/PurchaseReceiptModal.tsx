@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useMemo, useState, useEffect } from "react";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -225,10 +226,7 @@ export default function PurchaseReceiptModal({
                 /* opcional */
             }
         } catch (e: any) {
-            const d = e?.response?.data?.detail;
-            notifyError(
-                d ? (typeof d === "string" ? d : JSON.stringify(d)) : "Error al subir"
-            );
+            notifyError(apiErrorMessage(e) ?? "Error al subir");
         } finally {
             setSubmitting(false);
         }
@@ -258,26 +256,14 @@ export default function PurchaseReceiptModal({
                 /* opcional */
             }
         } catch (e: any) {
-            const d = e?.response?.data?.detail;
-            notifyError(
-                d ? (typeof d === "string" ? d : JSON.stringify(d)) : "Error al eliminar"
-            );
+            notifyError(apiErrorMessage(e) ?? "Error al eliminar");
         } finally {
             setDeletingId(null);
         }
     }
 
     function normalizeError(e: any): string | null {
-        const d = e?.response?.data?.detail;
-        const msg = !d
-            ? e?.message
-            : typeof d === "string"
-                ? d
-                : Array.isArray(d)
-                    ? d.map((x: any) => x?.msg ?? JSON.stringify(x)).join(" • ")
-                    : typeof d === "object"
-                        ? d.message ?? d.error ?? JSON.stringify(d)
-                        : String(d);
+        const msg = apiErrorMessage(e) ?? e?.message;
         if (!msg) return null;
         if (/cancell?ed|ERR_CANCELED/i.test(msg)) return null;
         return msg;

@@ -1,4 +1,5 @@
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import Dropdown, { DropdownOption } from "@/components/ui/Dropdown";
 
 import { useMemo, useState, useEffect } from "react";
@@ -74,7 +75,7 @@ export default function CreateAssetModal({
             }
             onCreated(kind);
         } catch (e: any) {
-            const msg = e?.response?.data?.detail || e?.message || "Error al crear";
+            const msg = apiErrorMessage(e) || e?.message || "Error al crear";
             error(msg);
         }
     }

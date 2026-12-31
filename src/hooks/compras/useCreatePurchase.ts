@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useCallback, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { createPurchase } from "@/services/sales/purchase.api";
@@ -38,7 +39,7 @@ export function useCreatePurchase(opts: Options = {}) {
         return p;
       } catch (e: any) {
         const msg =
-          e?.response?.data?.detail ?? "No fue posible crear la compra";
+          apiErrorMessage(e) ?? "No fue posible crear la compra";
         setError(e);
         notifyError(msg);
         opts.onError?.(e);

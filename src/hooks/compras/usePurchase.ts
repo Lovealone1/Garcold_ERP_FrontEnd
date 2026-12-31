@@ -1,4 +1,5 @@
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import { useCallback, useEffect, useState } from "react";
 import { getPurchaseById } from "@/services/sales/purchase.api";
 import type { Purchase } from "@/types/purchase";
@@ -16,7 +17,7 @@ export function usePurchase(purchaseId: number | null) {
       const data = await getPurchaseById(purchaseId);
       setPurchase(data);
     } catch (e: any) {
-      setError(e?.response?.data?.detail ?? e?.message ?? "Failed to load purchase");
+      setError(apiErrorMessage(e) ?? e?.message ?? "Failed to load purchase");
     } finally {
       setLoading(false);
     }

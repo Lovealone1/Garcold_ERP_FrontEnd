@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useMemo, useState, useEffect } from "react";
 import IconButton from "@mui/material/IconButton";
 import { MultipleDropdown } from "@/components/ui/Dropdown";
@@ -79,7 +80,7 @@ export default function BancosPage() {
             setSelectedIds(new Set());
             reload();
         } catch (e: any) {
-            error(e?.response?.data?.detail ?? "Error eliminando banco");
+            error(apiErrorMessage(e) ?? "Error eliminando banco");
         }
     }
 

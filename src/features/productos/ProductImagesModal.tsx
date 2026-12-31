@@ -1,5 +1,7 @@
 "use client";
 
+import { useNotifications } from "@/components/providers/NotificationsProvider";
+import { apiErrorMessage } from "@/lib/apiError";
 import { useMemo, useState, useEffect } from "react";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -44,6 +46,7 @@ export default function ProductImagesModal({
   productId,
   max = 3,
 }: Props) {
+  const { error: notifyError } = useNotifications();
   const [files, setFiles] = useState<File[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [fetching, setFetching] = useState(false);
@@ -166,8 +169,8 @@ export default function ProductImagesModal({
       if (added?.length) setItems((prev) => [...prev, ...added].slice(0, max));
       clearLocal();
     } catch (e: any) {
-      const d = e?.response?.data?.detail;
-      if (d) alert(typeof d === "string" ? d : JSON.stringify(d));
+      const d = apiErrorMessage(e);
+      notifyError(d ?? "Error al subir la imagen.");
     } finally {
       setSubmitting(false);
     }
@@ -179,30 +182,15 @@ export default function ProductImagesModal({
       await deleteMediaReq(mediaId);
       setItems((prev) => prev.filter((m) => m.id !== mediaId));
     } catch (e: any) {
-      const d = e?.response?.data?.detail;
-      alert(
-        d
-          ? typeof d === "string"
-            ? d
-            : JSON.stringify(d)
-          : "Error al eliminar.",
-      );
+      const d = apiErrorMessage(e);
+      notifyError(d ?? "Error al eliminar.");
     } finally {
       setDeletingId(null);
     }
   }
 
   function normalizeError(e: any): string | null {
-    const d = e?.response?.data?.detail;
-    const msg = !d
-      ? e?.message
-      : typeof d === "string"
-        ? d
-        : Array.isArray(d)
-          ? d.map((x: any) => x?.msg ?? JSON.stringify(x)).join(" • ")
-          : typeof d === "object"
-            ? (d.message ?? d.error ?? JSON.stringify(d))
-            : String(d);
+    const msg = apiErrorMessage(e) ?? e?.message;
 
     if (!msg) return null;
     // oculta cancelaciones

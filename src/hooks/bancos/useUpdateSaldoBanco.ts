@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState } from "react";
 import type { Bank } from "@/types/bank";
 import { updateBankBalance } from "@/services/sales/bank.api";
@@ -16,7 +17,7 @@ export function useUpdateSaldoBanco(onSuccess?: (bank: Bank) => void) {
       onSuccess?.(bank);
       return bank;
     } catch (e: any) {
-      const msg = e?.response?.data?.detail ?? e?.message ?? "Error actualizando saldo del banco";
+      const msg = apiErrorMessage(e) ?? e?.message ?? "Error actualizando saldo del banco";
       setError(msg);
       throw e;
     } finally {

@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { createProduct } from "@/services/sales/product.api";
@@ -37,7 +38,7 @@ export function useCreateProduct() {
                 return p;
             } catch (e: any) {
                 const msg =
-                    e?.response?.data?.detail ?? "No fue posible crear el producto";
+                    apiErrorMessage(e) ?? "No fue posible crear el producto";
                 setError(e);
                 notifyError(msg);
                 throw e;

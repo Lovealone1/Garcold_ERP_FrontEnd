@@ -159,4 +159,14 @@ describe("api axios instance", () => {
         });
         expect(refreshSession).not.toHaveBeenCalled();
     });
+
+    it("preserves the original response and does not retry rejected writes", async () => {
+        const data = { code: "BANK_FUNDS", detail: "Insufficient funds", message: "Saldo insuficiente" };
+        mock.onPost("/payment").reply(400, data, { "X-Error-ID": "support-1" });
+        await expect(api.post("/payment")).rejects.toMatchObject({
+            message: "Saldo insuficiente\nID de soporte: support-1",
+            response: { data },
+        });
+        expect(mock.history.post).toHaveLength(1);
+    });
 });

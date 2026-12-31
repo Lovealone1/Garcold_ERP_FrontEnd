@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { deleteProduct } from "@/services/sales/product.api";
@@ -34,7 +35,7 @@ export function useDeleteProducto() {
         return res;
       } catch (e: any) {
         const msg =
-          e?.response?.data?.detail ?? "Error eliminando producto";
+          apiErrorMessage(e) ?? "Error eliminando producto";
         setError(e);
         notifyError(msg);
         throw e;

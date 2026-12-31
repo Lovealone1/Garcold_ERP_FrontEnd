@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { deleteCustomer } from "@/services/sales/customer.api";
@@ -45,7 +46,7 @@ export function useDeleteCustomer() {
         return res;
       } catch (e: any) {
         const msg =
-          e?.response?.data?.detail ?? "Unable to delete customer";
+          apiErrorMessage(e) ?? "Unable to delete customer";
         setError(msg);
         notifyError(msg);
         throw e;

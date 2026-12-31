@@ -1,5 +1,6 @@
 // hooks/transactions/useCreateTransaction.ts
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNotifications } from "@/components/providers/NotificationsProvider";
@@ -25,7 +26,7 @@ export function useCreateTransaction() {
       await invalidateMovement(qc, { kind: "transaction" });
       return tx;
     } catch (e: any) {
-      const msg = e?.response?.data?.detail ?? e?.message ?? "Error al crear la transacción";
+      const msg = apiErrorMessage(e) ?? e?.message ?? "Error al crear la transacción";
       setError(e); notifyError(msg); throw e;
     } finally {
       setLoading(false);

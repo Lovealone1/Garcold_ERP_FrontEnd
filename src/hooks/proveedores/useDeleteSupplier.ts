@@ -1,6 +1,7 @@
 // src/hooks/proveedores/useDeleteSupplier.ts
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { deleteSupplier } from "@/services/sales/supplier.api";
@@ -31,7 +32,7 @@ export function useDeleteSupplier() {
         return res;
       } catch (e: any) {
         const msg =
-          e?.response?.data?.detail ??
+          apiErrorMessage(e) ??
           e?.message ??
           "No fue posible eliminar el proveedor";
 

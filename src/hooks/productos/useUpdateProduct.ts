@@ -1,5 +1,6 @@
 "use client";
 
+import { apiErrorMessage } from "@/lib/apiError";
 import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { updateProduct } from "@/services/sales/product.api";
@@ -40,7 +41,7 @@ export function useUpdateProduct() {
                 return p;
             } catch (e: any) {
                 const msg =
-                    e?.response?.data?.detail ??
+                    apiErrorMessage(e) ??
                     e?.message ??
                     "No fue posible actualizar el producto";
 

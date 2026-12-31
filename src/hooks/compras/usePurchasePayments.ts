@@ -1,4 +1,5 @@
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import { useEffect, useState, useCallback } from "react";
 import type { PurchasePayment } from "@/types/purchase";
 import { listPurchasePayments } from "@/services/sales/purchase.api";
@@ -16,7 +17,7 @@ export function usePurchasePayments(purchaseId: number | null) {
             const data = await listPurchasePayments(purchaseId);
             setItems(data);
         } catch (e: any) {
-            setError(e?.response?.data?.detail ?? "Error cargando pagos de la compra");
+            setError(apiErrorMessage(e) ?? "Error cargando pagos de la compra");
         } finally {
             setLoading(false);
         }

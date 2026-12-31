@@ -344,7 +344,8 @@ export default function VentaCrearPage() {
             items: itemsInput,
         };
 
-        await createVenta(payload, saleAt);
+        // The hook reports the error. Only onSuccess clears the cart.
+        await createVenta(payload, saleAt).catch(() => undefined);
     }
 
     const [scannerOpen, setScannerOpen] = useState(false);

@@ -372,7 +372,8 @@ export default function CompraCrearPage() {
             items: itemsInput,
         };
 
-        await createCompra(payload, purchaseAt);
+        // The hook reports the error. Only onSuccess clears the cart.
+        await createCompra(payload, purchaseAt).catch(() => undefined);
     }
 
     // -------- SCANNER (misma UX que ventas) --------

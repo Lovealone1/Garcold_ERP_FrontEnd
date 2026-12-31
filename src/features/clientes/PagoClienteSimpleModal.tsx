@@ -1,5 +1,6 @@
 // features/clientes/PagoClienteModalV2.tsx
 "use client";
+import { apiErrorMessage } from "@/lib/apiError";
 import Dropdown, { DropdownOption } from "@/components/ui/Dropdown";
 
 
@@ -107,7 +108,7 @@ export default function PagoClienteModal({
             // feedback
             success("Pago registrado");
         } catch (e: any) {
-            const msg = e?.response?.data?.detail ?? e?.message ?? "Error registrando el pago";
+            const msg = apiErrorMessage(e) ?? e?.message ?? "Error registrando el pago";
             setErrMsg(msg);
             error(msg);
         } finally {
